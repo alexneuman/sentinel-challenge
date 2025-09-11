@@ -51,6 +51,7 @@ def main():
                 sleep(60)
                 continue
             raise e 
+    raise Exception('Failed to get secret data...')
 
 if __name__ == '__main__':
     data = main()
