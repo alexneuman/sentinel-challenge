@@ -50,7 +50,7 @@ def run():
                 print('Rate limited. Retrying...')
                 sleep(30)
                 continue
-        raise e 
+            raise e 
 
     raise Exception('Failed to get secret data...')
 
