@@ -318,7 +318,7 @@ class SentinelVM {
   }
 })();
 function solve(pCyafxEdvYJeG) {
-  var pCyafxEdvYJeG = Number(pCyafxEdvYJeG);
+  var pCyafxEdvYJeG = Number(parseInt(pCyafxEdvYJeG));
   var ADfp_qAqhkBCBoCbLCNWsMkO = GSk_I_MLVDhWi;
   if (
     typeof pCyafxEdvYJeG !== ADfp_qAqhkBCBoCbLCNWsMkO(0xd3) ||

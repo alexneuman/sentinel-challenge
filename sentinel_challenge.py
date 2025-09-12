@@ -35,7 +35,7 @@ def get_secret_data(challenge_id, x_auth_token):
     response.raise_for_status()
     return response.json()
 
-def main():
+def run():
     for _ in range(10):
         try:
             challenge_params = get_challenge_params()
@@ -46,13 +46,14 @@ def main():
             challenge_data = get_secret_data(challenge_id, x_auth_token)
             return challenge_data
         except HTTPError as e:
-            if e.response.status_code == 429:
+            if e.response.status_code == 429 or e.response.status_code == 401:
                 print('Rate limited. Retrying...')
-                sleep(60)
+                sleep(30)
                 continue
-            raise e 
+        raise e 
+
     raise Exception('Failed to get secret data...')
 
 if __name__ == '__main__':
-    data = main()
+    data = run()
     print(data)
